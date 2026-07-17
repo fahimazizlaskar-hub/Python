@@ -1,35 +1,73 @@
-# ==========================================
-# Number Guessing Game
-# Created by Fahim Aziz Laskar
-# ==========================================
-
 import random
 
-print("=" * 50)
-print("🎯 Welcome to the Number Guessing Game!")
-print("=" * 50)
-
-print("\nI have selected a number between 1 and 100.")
-print("Can you guess it?\n")
-
-secret_number = random.randint(1, 100)
-
-attempts = 0
+print("=" * 45)
+print("🎲 Welcome to the Dice Roller")
+print("=" * 45)
 
 while True:
 
-    guess = int(input("Enter your guess: "))
+    input("\nPress Enter to roll the dice...")
 
-    attempts += 1
+    dice = random.randint(1, 6)
 
-    if guess < secret_number:
-        print("📉 Too Low! Try Again.\n")
+    print("\n🎲 You rolled:", dice)
 
-    elif guess > secret_number:
-        print("📈 Too High! Try Again.\n")
+    if dice == 1:
+        print("""
++-------+
+|       |
+|   ●   |
+|       |
++-------+
+""")
 
-    else:
-        print("\n🎉 Congratulations!")
-        print("You guessed the correct number:", secret_number)
-        print("Total Attempts:", attempts)
+    elif dice == 2:
+        print("""
++-------+
+| ●     |
+|       |
+|     ● |
++-------+
+""")
+
+    elif dice == 3:
+        print("""
++-------+
+| ●     |
+|   ●   |
+|     ● |
++-------+
+""")
+
+    elif dice == 4:
+        print("""
++-------+
+| ●   ● |
+|       |
+| ●   ● |
++-------+
+""")
+
+    elif dice == 5:
+        print("""
++-------+
+| ●   ● |
+|   ●   |
+| ●   ● |
++-------+
+""")
+
+    elif dice == 6:
+        print("""
++-------+
+| ●   ● |
+| ●   ● |
+| ●   ● |
++-------+
+""")
+
+    again = input("\nRoll Again? (yes/no): ").lower()
+
+    if again != "yes":
+        print("\n👋 Thanks for playing!")
         break
